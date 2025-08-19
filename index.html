@@ -336,7 +336,7 @@
             <div class="quiz-info">
                 <h3>📋 Quiz Details:</h3>
                 <ul>
-                    <li><strong>30 Questions</strong> covering networking and IT security</li>
+                    <li><strong>43 Questions</strong> covering networking and IT security</li>
                     <li><strong>Multiple Choice</strong> - select the best answer</li>
                     <li><strong>Instant Feedback</strong> after each question</li>
                     <li><strong>Final Score</strong> and performance analysis</li>
@@ -369,7 +369,7 @@
     </div>
 
     <script>
-        const questions = [
+const questions = [
             {
                 question: "Which cloud service does Amazon provide?",
                 options: ["Azure", "Google Cloud Platform", "AWS (Amazon Web Services)", "IBM Cloud"],
@@ -524,9 +524,70 @@
                 question: "Which protocol is used to ping a device?",
                 options: ["TCP", "UDP", "ICMP", "ARP"],
                 correct: 2
+            },
+            // New Protocol Port Questions
+            {
+                question: "HTTP (HyperText Transfer Protocol) uses which default port?",
+                options: ["22", "53", "80", "443"],
+                correct: 2
+            },
+            {
+                question: "HTTPS (HTTP Secure) operates on which default port?",
+                options: ["80", "443", "993", "995"],
+                correct: 1
+            },
+            {
+                question: "FTP (File Transfer Protocol) uses which port for control connections?",
+                options: ["20", "21", "22", "23"],
+                correct: 1
+            },
+            {
+                question: "FTP data transfer occurs on which port?",
+                options: ["20", "21", "22", "23"],
+                correct: 0
+            },
+            {
+                question: "SMTP secure connection (SMTPS) typically uses which port?",
+                options: ["25", "110", "465", "587"],
+                correct: 2
+            },
+            {
+                question: "POP3 (Post Office Protocol version 3) uses which default port?",
+                options: ["25", "110", "143", "993"],
+                correct: 1
+            },
+            {
+                question: "IMAP (Internet Message Access Protocol) uses which default port?",
+                options: ["110", "143", "993", "995"],
+                correct: 1
+            },
+            {
+                question: "TELNET protocol operates on which default port?",
+                options: ["21", "22", "23", "25"],
+                correct: 2
+            },
+            // Cloud Deployment Model Questions
+            {
+                question: "A Public Cloud is characterized by:",
+                options: ["Resources owned by a single organization", "Services available to the general public over the internet", "Shared infrastructure among partner organizations", "On-premises infrastructure only"],
+                correct: 1
+            },
+            {
+                question: "A Private Cloud deployment model provides:",
+                options: ["Shared resources with the public", "Dedicated infrastructure for a single organization", "Mixed public and private resources", "Community-shared resources"],
+                correct: 1
+            },
+            {
+                question: "A Community Cloud is best described as:",
+                options: ["Open to the general public", "Dedicated to one organization", "Shared by organizations with common interests", "A mix of public and private clouds"],
+                correct: 2
+            },
+            {
+                question: "A Hybrid Cloud combines:",
+                options: ["Only public clouds", "Only private clouds", "Public and private cloud infrastructures", "Community clouds only"],
+                correct: 2
             }
         ];
-
         let currentQuestion = 0;
         let userAnswers = [];
         let score = 0;
