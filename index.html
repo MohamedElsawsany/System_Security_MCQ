@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking & IT Security MCQ Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .quiz-content {
+            padding: 30px;
+        }
+
+        .question-container {
+            display: none;
+            margin-bottom: 30px;
+        }
+
+        .question-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .progress {
+            flex: 1;
+            margin: 0 20px;
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.2);
+        }
+
+        .option.selected {
+            background: #2196f3;
+            color: white;
+            border-color: #1976d2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .option.correct {
+            background: #4caf50 !important;
+            color: white !important;
+            border-color: #388e3c !important;
+        }
+
+        .option.incorrect {
+            background: #f44336 !important;
+            color: white !important;
+            border-color: #d32f2f !important;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .option-letter {
+            font-weight: bold;
+            margin-right: 10px;
+            display: inline-block;
+            width: 25px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .quiz-complete {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .quiz-complete.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+        }
+
+        .score-text {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .performance-msg {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .excellent { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .good { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .needs-improvement { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .start-screen {
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .start-screen h2 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .start-screen p {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .quiz-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #4facfe;
+        }
+
+        .quiz-info h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .quiz-info ul {
+            color: #666;
+            margin-left: 20px;
+        }
+
+        .quiz-info li {
+            margin: 5px 0;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .quiz-content {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.1em;
+            }
+            
+            .option {
+                padding: 15px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 Networking & IT Security Quiz</h1>
+            <p>Test your knowledge of networking concepts, protocols, and security fundamentals</p>
+        </div>
+
+        <div id="startScreen" class="start-screen">
+            <h2>Welcome to the IT Knowledge Challenge!</h2>
+            <p>This quiz covers essential networking protocols, cloud computing, security concepts, and system administration topics.</p>
+            
+            <div class="quiz-info">
+                <h3>📋 Quiz Details:</h3>
+                <ul>
+                    <li><strong>30 Questions</strong> covering networking and IT security</li>
+                    <li><strong>Multiple Choice</strong> - select the best answer</li>
+                    <li><strong>Instant Feedback</strong> after each question</li>
+                    <li><strong>Final Score</strong> and performance analysis</li>
+                </ul>
+            </div>
+            
+            <button class="btn btn-primary" onclick="startQuiz()">🚀 Start Quiz</button>
+        </div>
+
+        <div id="quizContent" class="quiz-content" style="display: none;">
+            <div id="questionContainer"></div>
+            
+            <div class="controls">
+                <button id="prevBtn" class="btn btn-secondary" onclick="previousQuestion()" disabled>← Previous</button>
+                <div id="questionInfo" style="color: #666; font-weight: 500;"></div>
+                <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()" disabled>Next →</button>
+            </div>
+        </div>
+
+        <div id="quizComplete" class="quiz-complete">
+            <div class="score-circle">
+                <span id="finalScore">0%</span>
+            </div>
+            <div class="score-text">
+                You scored <span id="scoreText">0 out of 18</span> questions correctly!
+            </div>
+            <div id="performanceMessage" class="performance-msg"></div>
+            <button class="btn btn-primary" onclick="restartQuiz()">🔄 Retake Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Which cloud service does Amazon provide?",
+                options: ["Azure", "Google Cloud Platform", "AWS (Amazon Web Services)", "IBM Cloud"],
+                correct: 2
+            },
+            {
+                question: "SSH (Secure Shell) operates on which default port?",
+                options: ["21", "22", "23", "25"],
+                correct: 1
+            },
+            {
+                question: "When an attacker collects information about a target system to plan an attack, this activity is called:",
+                options: ["Exploitation", "Reconnaissance", "Privilege Escalation", "Covering Tracks"],
+                correct: 1
+            },
+            {
+                question: "SMTP (Simple Mail Transfer Protocol) uses which default port?",
+                options: ["22", "23", "25", "53"],
+                correct: 2
+            },
+            {
+                question: "POP3 protocol is used for:",
+                options: ["Sending emails only", "Receiving emails and downloading them to device", "Managing server-side email storage", "Web browsing"],
+                correct: 1
+            },
+            {
+                question: "IMAP protocol differs from POP3 because it:",
+                options: ["Downloads emails to local device", "Keeps emails stored on the server", "Only works offline", "Is used for sending emails"],
+                correct: 1
+            },
+            {
+                question: "A cloud infrastructure owned and operated by a group of organizations with shared interests is called:",
+                options: ["Public Cloud", "Private Cloud", "Hybrid Cloud", "Community Cloud"],
+                correct: 3
+            },
+            {
+                question: "To identify if a network device is down or unreachable, which protocol is commonly used?",
+                options: ["TCP", "UDP", "ICMP", "HTTP"],
+                correct: 2
+            },
+            {
+                question: "The root directory (/) in a Linux file system contains:",
+                options: ["Only user files", "Only system files", "All file system directories", "Only temporary files"],
+                correct: 2
+            },
+            {
+                question: "Which networking device operates at the OSI Network Layer (Layer 3)?",
+                options: ["Hub", "Switch", "Router", "Repeater"],
+                correct: 2
+            },
+            {
+                question: "At which OSI layer do switches primarily operate?",
+                options: ["Physical Layer", "Data Link Layer", "Network Layer", "Transport Layer"],
+                correct: 1
+            },
+            {
+                question: "Which file contains user account information including usernames and user IDs in Linux?",
+                options: ["/etc/shadow", "/etc/passwd", "/etc/group", "/etc/hosts"],
+                correct: 1
+            },
+            {
+                question: "In Linux systems, encrypted password hashes are stored in which file?",
+                options: ["/etc/passwd", "/etc/shadow", "/etc/group", "/etc/security"],
+                correct: 1
+            },
+            {
+                question: "An IPv4 address consists of how many bits?",
+                options: ["16 bits", "32 bits", "64 bits", "128 bits"],
+                correct: 1
+            },
+            {
+                question: "When a device assigns itself an IP address without DHCP, the address is typically from which range?",
+                options: ["192.168.0.0 – 192.168.255.255", "10.0.0.0 – 10.255.255.255", "169.254.0.0 – 169.254.255.255 (APIPA)", "172.16.0.0 – 172.31.255.255"],
+                correct: 2
+            },
+            {
+                question: "SMTP (Simple Mail Transfer Protocol) is used for:",
+                options: ["Receiving emails only", "Sending emails only", "Both sending and receiving emails", "File transfer"],
+                correct: 1
+            },
+            {
+                question: "Which OSI layer is responsible for establishing, managing, and terminating sessions?",
+                options: ["Transport Layer", "Session Layer", "Presentation Layer", "Application Layer"],
+                correct: 1
+            },
+            {
+                question: "Class D IP addresses (224.0.0.0 to 239.255.255.255) are reserved for:",
+                options: ["Private networks", "Loopback addresses", "Multicasting", "Broadcast addresses"],
+                correct: 2
+            },
+            {
+                question: "The ipconfig command in Windows typically displays which information?",
+                options: ["Only IP address", "Only subnet mask", "IP address, subnet mask, and default gateway", "Only default gateway"],
+                correct: 2
+            },
+            {
+                question: "Which OSI layer handles encoding/decoding and encryption/decryption?",
+                options: ["Session Layer", "Presentation Layer", "Application Layer", "Transport Layer"],
+                correct: 1
+            },
+            {
+                question: "TCP and UDP protocols operate at which OSI layer?",
+                options: ["Network Layer", "Transport Layer", "Session Layer", "Data Link Layer"],
+                correct: 1
+            },
+            {
+                question: "Class A IP addresses range from:",
+                options: ["1.0.0.0 – 126.255.255.255", "128.0.0.0 – 191.255.255.255", "192.0.0.0 – 223.255.255.255", "224.0.0.0 – 239.255.255.255"],
+                correct: 0
+            },
+            {
+                question: "Class B IP addresses are typically used for:",
+                options: ["Large networks", "Medium networks", "Small networks", "Multicasting"],
+                correct: 1
+            },
+            {
+                question: "What does CIA stand for in information security?",
+                options: ["Central Intelligence Agency", "Confidentiality, Integrity, Availability", "Computer Information Access", "Cyber Investigation Authority"],
+                correct: 1
+            },
+            {
+                question: "DHCP (Dynamic Host Configuration Protocol) is used to:",
+                options: ["Resolve domain names to IP addresses", "Automatically assign IP addresses to devices", "Transfer files between computers", "Encrypt network traffic"],
+                correct: 1
+            },
+            {
+                question: "DNS (Domain Name System) typically uses which port?",
+                options: ["25", "53", "80", "443"],
+                correct: 1
+            },
+            {
+                question: "ARP (Address Resolution Protocol) is used to:",
+                options: ["Convert IP addresses to MAC addresses", "Convert MAC addresses to IP addresses", "Resolve domain names", "Assign IP addresses"],
+                correct: 0
+            },
+            {
+                question: "The main difference between TCP and UDP is:",
+                options: ["TCP is faster than UDP", "UDP is connection-oriented, TCP is connectionless", "TCP is reliable and connection-oriented, UDP is unreliable and connectionless", "There is no difference"],
+                correct: 2
+            },
+            {
+                question: "IMAP uses which default port for secure connections?",
+                options: ["143", "993", "995", "110"],
+                correct: 1
+            },
+            {
+                question: "POP3 secure port is:",
+                options: ["110", "143", "993", "995"],
+                correct: 3
+            },
+            {
+                question: "Which protocol is used to ping a device?",
+                options: ["TCP", "UDP", "ICMP", "ARP"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let score = 0;
+        let quizStarted = false;
+
+        function startQuiz() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizContent').style.display = 'block';
+            quizStarted = true;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const container = document.getElementById('questionContainer');
+            const question = questions[currentQuestion];
+            
+            const progressPercent = ((currentQuestion + 1) / questions.length) * 100;
+            
+            container.innerHTML = `
+                <div class="question-container active">
+                    <div class="question-header">
+                        <div class="question-number">Question ${currentQuestion + 1}/${questions.length}</div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: ${progressPercent}%"></div>
+                        </div>
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">
+                        ${question.options.map((option, index) => `
+                            <div class="option" onclick="selectOption(${index})" data-index="${index}">
+                                <span class="option-letter">${String.fromCharCode(97 + index)})</span>
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            updateButtons();
+            updateQuestionInfo();
+        }
+
+        function selectOption(selectedIndex) {
+            const options = document.querySelectorAll('.option');
+            const question = questions[currentQuestion];
+            
+            // Remove previous selections
+            options.forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                option.classList.add('disabled');
+            });
+
+            // Mark the selected option
+            options[selectedIndex].classList.add('selected');
+            
+            // Show correct answer
+            options[question.correct].classList.add('correct');
+            
+            // Mark incorrect if wrong selection
+            if (selectedIndex !== question.correct) {
+                options[selectedIndex].classList.add('incorrect');
+            }
+
+            // Store user answer
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            // Update score
+            if (selectedIndex === question.correct) {
+                score++;
+            }
+
+            // Enable next button
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+                
+                // If user had already answered this question, show their answer
+                if (userAnswers[currentQuestion] !== undefined) {
+                    const options = document.querySelectorAll('.option');
+                    const question = questions[currentQuestion];
+                    const userAnswer = userAnswers[currentQuestion];
+                    
+                    options.forEach(option => option.classList.add('disabled'));
+                    options[userAnswer].classList.add('selected');
+                    options[question.correct].classList.add('correct');
+                    
+                    if (userAnswer !== question.correct) {
+                        options[userAnswer].classList.add('incorrect');
+                    }
+                    
+                    document.getElementById('nextBtn').disabled = false;
+                }
+            }
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.disabled = userAnswers[currentQuestion] === undefined;
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = 'Finish Quiz';
+            } else {
+                nextBtn.textContent = 'Next →';
+            }
+        }
+
+        function updateQuestionInfo() {
+            const info = document.getElementById('questionInfo');
+            const answered = userAnswers.filter(answer => answer !== undefined).length;
+            info.textContent = `${answered}/${questions.length} answered`;
+        }
+
+        function showResults() {
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('quizComplete').classList.add('active');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            document.getElementById('finalScore').textContent = percentage + '%';
+            document.getElementById('scoreText').textContent = `${score} out of ${questions.length}`;
+            
+            const performanceMsg = document.getElementById('performanceMessage');
+            
+            if (percentage >= 90) {
+                performanceMsg.textContent = "🏆 Excellent! You have a strong understanding of networking and IT security concepts!";
+                performanceMsg.className = "performance-msg excellent";
+            } else if (percentage >= 70) {
+                performanceMsg.textContent = "👍 Good job! You have a solid foundation, but there's room for improvement in some areas.";
+                performanceMsg.className = "performance-msg good";
+            } else {
+                performanceMsg.textContent = "📚 Keep studying! Review the concepts covered in this quiz to strengthen your knowledge.";
+                performanceMsg.className = "performance-msg needs-improvement";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            userAnswers = [];
+            score = 0;
+            
+            document.getElementById('quizComplete').classList.remove('active');
+            document.getElementById('startScreen').style.display = 'block';
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (!quizStarted) return;
+            
+            if (e.key >= '1' && e.key <= '4') {
+                const optionIndex = parseInt(e.key) - 1;
+                if (optionIndex < questions[currentQuestion].options.length) {
+                    selectOption(optionIndex);
+                }
+            } else if (e.key === 'ArrowRight' && !document.getElementById('nextBtn').disabled) {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft' && !document.getElementById('prevBtn').disabled) {
+                previousQuestion();
+            }
+        });
+    </script>
+</body>
+</html>
